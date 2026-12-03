@@ -68,7 +68,7 @@ asyncio.run(main())
 ## 开发
 
 ```bash
-uv sync                # 内核与插件经 git 源钉到 axcor.lock 的 axcor 提交
+uv sync                # 内核与插件经 Git 标签钉到 axcor.lock 的 axcor 提交
 uv run pytest -q
 uv run ruff format --check . && uv run ruff check .
 uv run lint-imports --no-cache
@@ -78,7 +78,7 @@ cd src/workflow_controller/web/frontend
 npm install && npm run build
 ```
 
-升级 axcor 依赖：推进 `axcor.lock` 的 `axcor_sha`，并保持 `pyproject.toml` 的 git 源 rev 与之一致，重新 `uv lock`。
+升级 axcor 依赖：先确认目标版本的 axcor Release 已发布，再更新 `pyproject.toml` 中内核及插件的 Git 标签和 `axcor.lock` 的 `axcor_sha`，重新 `uv lock` 并确认解析出的提交与 `axcor_sha` 一致。
 
 ## 发布
 
