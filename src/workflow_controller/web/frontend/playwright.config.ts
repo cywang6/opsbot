@@ -46,7 +46,8 @@ export default defineConfig({
     command: `npm --prefix src/workflow_controller/web/frontend run build && E2E_INSIGHT_PID_FILE=${INSIGHT_PID_FILE} UV_CACHE_DIR=/tmp/workflow-controller-uv-cache uv run workflow-controller web --insight "${repoRoot}/tests/cannbot-insight/start.sh" --no-open --host 127.0.0.1 --port 18600`,
     cwd: repoRoot,
     url: 'http://127.0.0.1:18600/api/v1/health',
-    timeout: 120_000,
+    // covers frontend build + backend boot on a cold CI runner
+    timeout: 180_000,
     reuseExistingServer: false,
     stdout: 'pipe',
     stderr: 'pipe',
