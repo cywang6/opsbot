@@ -113,7 +113,8 @@ jobs:
           HOME="$ISOLATED_HOME" ./install.sh
 
   e2e:
-    runs-on: ubuntu-latest
+    # Playwright 1.55 没有 ubuntu 26.04（当前 ubuntu-latest）的浏览器构建，升级前固定到 24.04
+    runs-on: ubuntu-24.04
     # mock 层：构建前端 → 真实后端 + 假 Insight，固定端口 18600 / 21025 / 18765
     timeout-minutes: 20
     steps:
